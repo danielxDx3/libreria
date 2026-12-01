@@ -29,13 +29,22 @@
         </form>
         <div class="table-scroll" th:if="${not #lists.isEmpty(libros)}">
             <table>
-                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th></tr></thead>
+                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>Acciones</th></tr></thead>
                 <tbody>
                     <tr th:each="libro : ${libros}">
                         <td><strong th:text="${libro.titulo}">Título</strong></td>
                         <td th:text="${libro.editorial}">Editorial</td>
                         <td><span class="genre-pill" th:text="${libro.genero}">Género</span></td>
                         <td th:text="${libro.numeroPagina}">100</td>
+                        <td class="actions-cell">
+                            <a class="button button-secondary" th:href="@{/libros/actualizarLibro/{id}(id=${libro.id})}">Actualizar</a>
+                            <form th:action="@{/libros/eliminarLibro/{id}(id=${libro.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('¿Estás seguro de eliminar este libro?');">
+                                <input type="hidden" name="_method" value="delete">
+                                <button class="button button-danger" type="submit">Eliminar</button>
+                            </form>
+                        </td>
                     </tr>
                 </tbody>
             </table>

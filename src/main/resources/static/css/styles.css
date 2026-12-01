@@ -97,3 +97,9 @@ td { font-size:.89rem }
   .search-bar { flex-wrap:wrap }
   .search-bar input { flex-basis:100% }
 }
+
+/* Botones de acciones visuales: no ejecutan ninguna operación. */
+.button-danger { background:#fff1f1; color:#b42318; border-color:#f2c7c5 }
+.button-danger:hover { background:#ffe5e5 }
+.actions-cell { white-space:nowrap }
+.actions-cell .button { min-height:36px; padding:8px 12px; margin:2px }

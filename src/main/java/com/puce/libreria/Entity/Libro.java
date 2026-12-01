@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 
 /** Representa un libro guardado en la tabla libros de la base de datos PostgreSQL. */
 @Entity
@@ -23,15 +24,21 @@ public class Libro {
 
     @NotBlank(message = "Ingrese el título del libro")
     @Size(max = 160, message = "El título no debe superar los 160 caracteres")
+    @Pattern(regexp = "^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}\\s.,:;¡!¿?()'\\\"-]*$",
+            message = "El título contiene caracteres no permitidos")
     @Column(name = "titulo", nullable = false, unique = true, length = 160)
     private String titulo;
 
     @NotBlank(message = "Ingrese la editorial")
     @Size(max = 120, message = "La editorial no debe superar los 120 caracteres")
+    @Pattern(regexp = "^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}\\s.&,'\\\"-]*$",
+            message = "La editorial solo puede contener letras, números y signos permitidos")
     @Column(name = "editorial", nullable = false, length = 120)
     private String editorial;
 
     @NotBlank(message = "Seleccione un género")
+    @Pattern(regexp = "^(Novela|Romance|Terror|Fantasía|Historia|Ciencia ficción|Otro)$",
+            message = "Seleccione un género válido de la lista")
     @Size(max = 60, message = "El género no debe superar los 60 caracteres")
     @Column(name = "genero", nullable = false, length = 60)
     private String genero;
