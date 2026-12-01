@@ -14,7 +14,7 @@
         <div>
             <span class="eyebrow">GESTIÓN DE LIBROS</span>
             <h1>Catálogo de libros</h1>
-            <p>Consulta, actualiza y organiza los libros registrados.</p>
+            <p>Consulta los libros registrados en la biblioteca.</p>
         </div>
         <a class="button button-primary" th:href="@{/libros/formulario}">+ Registrar libro</a>
     </div>
@@ -29,22 +29,13 @@
         </form>
         <div class="table-scroll" th:if="${not #lists.isEmpty(libros)}">
             <table>
-                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>Acciones</th></tr></thead>
+                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th></tr></thead>
                 <tbody>
                     <tr th:each="libro : ${libros}">
                         <td><strong th:text="${libro.titulo}">Título</strong></td>
                         <td th:text="${libro.editorial}">Editorial</td>
                         <td><span class="genre-pill" th:text="${libro.genero}">Género</span></td>
                         <td th:text="${libro.numeroPagina}">100</td>
-                        <td>
-                            <div class="actions">
-                                <a class="action-link" th:href="@{/libros/{id}/editar(id=${libro.id})}" th:aria-label="|Editar ${libro.titulo}|">Editar</a>
-                                <form th:action="@{/libros/{id}/eliminar(id=${libro.id})}" method="post"
-                                      onsubmit="return confirm('¿Desea eliminar este libro?');">
-                                    <button type="submit" class="action-link action-danger" th:aria-label="|Eliminar ${libro.titulo}|">Eliminar</button>
-                                </form>
-                            </div>
-                        </td>
                     </tr>
                 </tbody>
             </table>

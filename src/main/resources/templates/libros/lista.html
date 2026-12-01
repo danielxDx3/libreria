@@ -13,7 +13,7 @@
     <div class="section-heading">
         <span class="eyebrow">LIBRERÍA PUCE</span>
         <h1>Catálogo de libros</h1>
-        <p>Consulta, registra, modifica y administra los libros.</p>
+        <p>Consulta los libros registrados en la biblioteca.</p>
     </div>
 
     <div class="alert" role="status" th:if="${mensaje}" th:text="${mensaje}"></div>
@@ -48,19 +48,9 @@
                 <td th:text="${libro.editorial}"></td>
                 <td th:text="${libro.genero}"></td>
                 <td th:text="${libro.numeroPagina}"></td>
-                <td>
-                    <a th:href="@{/libros/editar/{id}(id=${libro.id})}">Editar</a>
-                    <form th:action="@{/libros/eliminar/{id}(id=${libro.id})}"
-                          method="post" style="display:inline">
-                        <button type="submit"
-                                onclick="return confirm('¿Deseas eliminar este libro?')">
-                            Eliminar
-                        </button>
-                    </form>
-                </td>
             </tr>
             <tr th:if="${#lists.isEmpty(libros)}">
-                <td colspan="6">No hay libros registrados.</td>
+                <td colspan="5">No hay libros registrados.</td>
             </tr>
             </tbody>
         </table>
