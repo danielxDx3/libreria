@@ -1,77 +1,57 @@
 package com.puce.libreria.Service;
 
 import com.puce.libreria.Entity.Libro;
-import com.puce.libreria.Exception.LibroDuplicadoException;
-import com.puce.libreria.Exception.LibroNoEncontradoException;
 import com.puce.libreria.Repositorio.LibroRepository;
-import java.util.List;
-import java.util.Objects;
-import org.springframework.data.domain.Sort;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-/** Lógica de negocio: consultar, registrar, actualizar y eliminar libros. */
+import java.util.List;
+import java.util.Optional;
+
 @Service
-@Transactional(readOnly = true)
 public class LibroService {
 
-    private final LibroRepository libroRepository;
+    @Autowired
+    private LibroRepository libroRepository;
 
-    // Inyección por constructor: facilita las pruebas y evita dependencias nulas.
-    public LibroService(LibroRepository libroRepository) {
-        this.libroRepository = libroRepository;
+    public List<Libro> leeribros(){
+        return libroRepository.findAll();
     }
 
-    public List<Libro> listarLibros(String busqueda) {
-        if (busqueda == null || busqueda.isBlank()) {
-            return libroRepository.findAll(Sort.by(Sort.Direction.ASC, "titulo"));
+    public Optional<Libro> buscarLibroById(Long id){
+        return libroRepository.findById(id);
+    }
+
+    public List<Libro> BuscarLibroTitulo(String inputTitulo){
+        if (inputTitulo == null || inputTitulo.isEmpty()){
+            return libroRepository.findAll();
+        }else {
+            return libroRepository.findByTitleContainingIgnoreCase(inputTitulo);
         }
-
-        String texto = busqueda.strip();
-        return libroRepository
-                .findByTituloContainingIgnoreCaseOrEditorialContainingIgnoreCaseOrderByTituloAsc(
-                        texto, texto);
     }
 
-    public Libro buscarPorId(Long id) {
-        return libroRepository.findById(id)
-                .orElseThrow(() -> new LibroNoEncontradoException(id));
+    public Libro guardarlibro(Libro libro){
+        libroRepository.save(libro);
+        return libro;
     }
 
-    @Transactional
-    public Libro guardarLibro(Libro datos) {
-        Objects.requireNonNull(datos, "Los datos del libro son obligatorios");
+    public Libro actualizarLibro(Long id, Libro libro){
+        Libro libroExistente = buscarLibroById(id)
+                .orElseThrow(() -> new RuntimeException("Libro no existe"));
 
-        String titulo = normalizar(datos.getTitulo());
-        String editorial = normalizar(datos.getEditorial());
-        String genero = normalizar(datos.getGenero());
+        libroExistente.setTitle(libro.getTitle());
+        libroExistente.setEditorial(libro.getEditorial());
+        libroExistente.setGenero(libro.getGenero());
+        libroExistente.setNumero_paginas(libro.getNumero_paginas());
 
-        // Comprueba duplicados también al editar: el propio ID no cuenta.
-        boolean tituloDuplicado = datos.getId() == null
-                ? libroRepository.existsByTituloIgnoreCase(titulo)
-                : libroRepository.existsByTituloIgnoreCaseAndIdNot(titulo, datos.getId());
-
-        if (tituloDuplicado) {
-            throw new LibroDuplicadoException(titulo);
-        }
-
-        // Si se edita, se recupera la entidad actual para evitar insertar otra fila.
-        Libro libro = datos.getId() == null ? new Libro() : buscarPorId(datos.getId());
-        libro.setTitulo(titulo);
-        libro.setEditorial(editorial);
-        libro.setGenero(genero);
-        libro.setNumeroPagina(datos.getNumeroPagina());
-
-        return libroRepository.save(libro);
+        return libroRepository.save(libroExistente);
     }
 
-    @Transactional
-    public void eliminarLibro(Long id) {
-        Libro libro = buscarPorId(id);
-        libroRepository.delete(libro);
-    }
+    public void eliminarLibro(Long id){
+        Libro libroEliminar = buscarLibroById(id)
+                .orElseThrow(() -> new RuntimeException("Libro no existe"));
 
-    private String normalizar(String valor) {
-        return valor == null ? "" : valor.strip();
+        libroRepository.delete(libroEliminar);
     }
 }
+

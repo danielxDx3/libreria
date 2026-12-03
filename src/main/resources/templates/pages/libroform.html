@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:with="editando=${libro.id != 0}, datos=${libro}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,36 +21,27 @@
             <p>Completa los datos. Todos los campos son obligatorios.</p>
         </div>
 
-        <div class="alert alert-error" role="alert" th:if="${mensajeError}" th:text="${mensajeError}"></div>
-
-        <form th:action="@{/libros/guardar}" th:object="${libro}" method="post">
-            <input type="hidden" th:field="*{id}">
+        <form th:action="@{/libros/registrarLibro}" method="post">
+            <input type="hidden" name="id" th:value="${datos.id}">
             <div class="form-grid">
                 <div class="field field-wide">
-                    <label for="titulo">Título del libro</label>
-                    <input id="titulo" type="text" th:field="*{titulo}" maxlength="160" required
-                           placeholder="Ej. El Principito" th:classappend="${#fields.hasErrors('titulo')} ? ' input-invalid' : ''">
-                    <small class="field-error" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></small>
+                    <label for="title">Título del libro</label>
+                    <input id="title" type="text" name="title" th:value="${datos.title}" maxlength="160" required
+                           placeholder="Ej. El Principito">
                 </div>
                 <div class="field">
                     <label for="editorial">Editorial</label>
-                    <input id="editorial" type="text" th:field="*{editorial}" maxlength="120" required
-                           placeholder="Ej. Salamandra" th:classappend="${#fields.hasErrors('editorial')} ? ' input-invalid' : ''">
-                    <small class="field-error" th:if="${#fields.hasErrors('editorial')}" th:errors="*{editorial}"></small>
+                    <input id="editorial" type="text" name="editorial" th:value="${datos.editorial}" maxlength="120" required
+                           placeholder="Ej. Salamandra">
                 </div>
                 <div class="field">
                     <label for="genero">Género</label>
-                    <select id="genero" th:field="*{genero}" required th:classappend="${#fields.hasErrors('genero')} ? ' input-invalid' : ''">
-                        <option value="">Seleccione un género</option>
-                        <option th:each="opcion : ${generos}" th:value="${opcion}" th:text="${opcion}"></option>
-                    </select>
-                    <small class="field-error" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></small>
+                    <input id="genero" type="text" name="genero" th:value="${datos.genero}" required placeholder="Ej. Fantasía">
                 </div>
                 <div class="field field-wide">
-                    <label for="numeroPagina">Número de páginas</label>
-                    <input id="numeroPagina" type="number" th:field="*{numeroPagina}" min="1" max="20000" required
-                           placeholder="Ej. 96" th:classappend="${#fields.hasErrors('numeroPagina')} ? ' input-invalid' : ''">
-                    <small class="field-error" th:if="${#fields.hasErrors('numeroPagina')}" th:errors="*{numeroPagina}"></small>
+                    <label for="numero_paginas">Número de páginas</label>
+                    <input id="numero_paginas" type="number" name="numero_paginas" th:value="${datos.numero_paginas}" min="1" max="20000" required
+                           placeholder="Ej. 96">
                 </div>
             </div>
             <div class="form-actions">

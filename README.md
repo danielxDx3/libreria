@@ -1,53 +1,11 @@
 # Librería PUCE
 
-Aplicación web para registrar, consultar, **editar** y eliminar libros. Tecnologías: Java 21, Spring Boot 4.1.2, Spring Data JPA, Thymeleaf y **PostgreSQL**.
+Java 21, Spring Boot, Thymeleaf y PostgreSQL.
 
-## Requisitos
+Crear la base `libreria2` en PostgreSQL si no existe y verificar usuario y contraseña en `src/main/resources/application.properties`. Hibernate crea la tabla automáticamente. Si ya existe una tabla de una versión anterior con columnas diferentes, usar una base nueva o migrar los datos previamente.
 
-- JDK 21.
-- PostgreSQL instalado y en ejecución.
-- Una base de datos llamada `libreria`.
+Windows: ` .\mvnw.cmd spring-boot:run `
 
-## Preparar PostgreSQL
+Abrir http://localhost:8080. Pruebas: ` .\mvnw.cmd test ` (H2 en memoria).
 
-En pgAdmin o psql:
-
-```sql
-CREATE DATABASE libreria;
-```
-
-La tabla `libros` la crea y actualiza Hibernate automáticamente (`ddl-auto=update`). Los registros **se conservan** al reiniciar la aplicación.
-
-## Configurar la conexión
-
-Por defecto usa `localhost:5432`, usuario `postgres` y la contraseña definida en `application.properties`. Para cambiarlos sin editar el proyecto, define variables de entorno (PowerShell):
-
-```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5432/libreria"
-$env:DB_USERNAME="postgres"
-$env:DB_PASSWORD="TU_CONTRASENA"
-```
-
-## Ejecutar
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-| Página | Función |
-| --- | --- |
-| `/` | Inicio |
-| `/libros` | Listar y buscar libros |
-| `/libros/formulario` | Registrar un libro |
-| `/libros/{id}/editar` | Editar un libro |
-| Botón Eliminar en el catálogo | Eliminar un libro |
-
-Validaciones: título obligatorio y único, editorial y género obligatorios, páginas entre 1 y 20.000.
-
-## Pruebas
-
-```powershell
-.\mvnw.cmd test
-```
-
-Las pruebas usan H2 en memoria (no necesitan PostgreSQL).
+Se conserva el diseño y las rutas del repositorio original. Se corrigieron referencias de paquetes, servicios duplicados y repositorio anidado. Las pruebas se adaptaron a los campos title y numero_paginas. No se modifican los datos de PostgreSQL directamente.

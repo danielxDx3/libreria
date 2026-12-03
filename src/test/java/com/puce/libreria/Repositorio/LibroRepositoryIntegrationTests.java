@@ -20,14 +20,13 @@ class LibroRepositoryIntegrationTests {
 
     @Test
     void guardaYBuscaLibroEnH2() {
-        Libro nuevo = new Libro(null, "Programación Java", "Editorial PUCE", "Historia", 340);
+        Libro nuevo = new Libro(0L, "Programación Java", "Editorial PUCE", "Historia", 340);
         Libro guardado = repositorio.saveAndFlush(nuevo);
 
-        assertTrue(guardado.getId() != null);
+        assertTrue(guardado.getId() > 0);
         List<Libro> encontrados = repositorio
-                .findByTituloContainingIgnoreCaseOrEditorialContainingIgnoreCaseOrderByTituloAsc(
-                        "programación", "programación");
+                .findByTitleContainingIgnoreCase("programación");
         assertEquals(1, encontrados.stream()
-                .filter(libro -> libro.getId().equals(guardado.getId())).count());
+                .filter(libro -> libro.getId() == guardado.getId()).count());
     }
 }
