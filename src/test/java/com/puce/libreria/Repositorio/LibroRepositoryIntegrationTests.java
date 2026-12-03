@@ -20,7 +20,7 @@ class LibroRepositoryIntegrationTests {
 
     @Test
     void guardaYBuscaLibroEnH2() {
-        Libro nuevo = new Libro(0L, "Programación Java", "Editorial PUCE", "Historia", 340);
+        Libro nuevo = new Libro(0L, "Programación Java", "Editorial PUCE", "Historia", 340, "Ana Pérez", "9788498387081", 2026);
         Libro guardado = repositorio.saveAndFlush(nuevo);
 
         assertTrue(guardado.getId() > 0);

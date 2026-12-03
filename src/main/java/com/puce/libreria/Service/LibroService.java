@@ -43,8 +43,15 @@ public class LibroService {
         libroExistente.setEditorial(libro.getEditorial());
         libroExistente.setGenero(libro.getGenero());
         libroExistente.setNumero_paginas(libro.getNumero_paginas());
+        libroExistente.setAutor(libro.getAutor());
+        libroExistente.setIsbn(libro.getIsbn());
+        libroExistente.setAnioPublicacion(libro.getAnioPublicacion());
 
         return libroRepository.save(libroExistente);
+    }
+
+    public boolean existeOtroLibroConTitulo(String titulo, long id) {
+        return titulo != null && libroRepository.existsByTitleIgnoreCaseAndIdNot(titulo, id);
     }
 
     public void eliminarLibro(Long id){

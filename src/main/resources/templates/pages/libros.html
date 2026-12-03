@@ -19,29 +19,31 @@
         <a class="button button-primary" th:href="@{/libros/formulario}">+ Registrar libro</a>
     </div>
 
-    <div class="alert alert-success" role="status" th:if="${mensajeExito}" th:text="${mensajeExito}"></div>
     <section class="catalog-card" aria-label="Listado de libros">
         <form class="search-bar" th:action="@{/libros}" method="get">
-            <label for="busqueda" class="visually-hidden">Buscar por título o editorial</label>
-            <input id="busqueda" name="busqueda" type="search" th:value="${busqueda}" placeholder="Buscar por título o editorial...">
+            <label for="inputLibro" class="visually-hidden">Buscar por título</label>
+            <input id="inputLibro" name="inputLibro" type="search" th:value="${inputLibro}" placeholder="Buscar por título...">
             <button class="button button-primary" type="submit">Buscar</button>
-            <a class="button button-secondary" th:if="${not #strings.isEmpty(busqueda)}" th:href="@{/libros}">Limpiar</a>
+            <a class="button button-secondary" th:if="${not #strings.isEmpty(inputLibro)}" th:href="@{/libros}">Limpiar</a>
         </form>
         <div class="table-scroll" th:if="${not #lists.isEmpty(libros)}">
             <table>
-                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>Acciones</th></tr></thead>
+                <thead><tr><th>Título</th><th>Autor</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>ISBN</th><th>Año</th><th>Acciones</th></tr></thead>
                 <tbody>
                     <tr th:each="libro : ${libros}">
-                        <td><strong th:text="${libro.titulo}">Título</strong></td>
+                        <td><strong th:text="${libro.title}">Título</strong></td>
+                        <td th:text="${libro.autor}">Autor</td>
                         <td th:text="${libro.editorial}">Editorial</td>
                         <td><span class="genre-pill" th:text="${libro.genero}">Género</span></td>
-                        <td th:text="${libro.numeroPagina}">100</td>
+                        <td th:text="${libro.numero_paginas}">100</td>
+                        <td th:text="${libro.isbn}">ISBN</td>
+                        <td th:text="${libro.anioPublicacion}">Año</td>
                         <td class="actions-cell">
                             <a class="button button-secondary" th:href="@{/libros/actualizarLibro/{id}(id=${libro.id})}">Actualizar</a>
                             <form th:action="@{/libros/eliminarLibro/{id}(id=${libro.id})}"
-                                  method="post"
+                                  method="get"
                                   onsubmit="return confirm('¿Estás seguro de eliminar este libro?');">
-                                <input type="hidden" name="_method" value="delete">
+                                
                                 <button class="button button-danger" type="submit">Eliminar</button>
                             </form>
                         </td>
@@ -52,8 +54,8 @@
         <div class="empty-state" th:if="${#lists.isEmpty(libros)}">
             <div aria-hidden="true">📚</div>
             <h2>No se encontraron libros</h2>
-            <p th:text="${#strings.isEmpty(busqueda)} ? 'Aún no hay libros registrados. ¡Agrega el primero!' : 'Prueba con otro título o editorial.'"></p>
-            <a class="button button-primary" th:if="${#strings.isEmpty(busqueda)}" th:href="@{/libros/formulario}">Registrar primer libro</a>
+            <p th:text="${#strings.isEmpty(inputLibro)} ? 'Aún no hay libros registrados. ¡Agrega el primero!' : 'Prueba con otro título.'"></p>
+            <a class="button button-primary" th:if="${#strings.isEmpty(inputLibro)}" th:href="@{/libros/formulario}">Registrar primer libro</a>
         </div>
     </section>
 </main>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:with="editando=${libro.id != 0}, datos=${libro}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:with="editando=${libro.id != 0}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,32 +21,75 @@
             <p>Completa los datos. Todos los campos son obligatorios.</p>
         </div>
 
-        <form th:action="@{/libros/registrarLibro}" method="post">
-            <input type="hidden" name="id" th:value="${datos.id}">
+        <form th:action="@{/libros/registrarLibro}" th:object="${libro}" method="post">
+            <div class="alert alert-error" role="alert" th:if="${#fields.hasAnyErrors()}">
+                Revisa los campos marcados e intenta nuevamente.
+            </div>
+            <input type="hidden" th:field="*{id}">
             <div class="form-grid">
                 <div class="field field-wide">
                     <label for="title">Título del libro</label>
-                    <input id="title" type="text" name="title" th:value="${datos.title}" maxlength="160" required
-                           placeholder="Ej. El Principito">
+                    <input id="title" type="text" th:field="*{title}" maxlength="160" required
+                           pattern="[\p{L}\p{N}].{0,159}" title="Debe empezar con una letra o número (máximo 160 caracteres)"
+                           placeholder="Ej. El Principito" th:classappend="${#fields.hasErrors('title')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small>
                 </div>
+
+                <div class="field">
+                    <label for="autor">Autor</label>
+                    <input id="autor" type="text" th:field="*{autor}" maxlength="120" required
+                           pattern="[\p{L}][\p{L}\p{M} .'\-]*" title="Solo letras, espacios, puntos, apóstrofes y guiones"
+                           placeholder="Ej. Antoine de Saint-Exupéry" th:classappend="${#fields.hasErrors('autor')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></small>
+                </div>
+
                 <div class="field">
                     <label for="editorial">Editorial</label>
-                    <input id="editorial" type="text" name="editorial" th:value="${datos.editorial}" maxlength="120" required
-                           placeholder="Ej. Salamandra">
+                    <input id="editorial" type="text" th:field="*{editorial}" maxlength="120" required
+                           pattern="[\p{L}\p{N}].{0,119}" title="Debe comenzar con una letra o un número"
+                           placeholder="Ej. Salamandra" th:classappend="${#fields.hasErrors('editorial')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('editorial')}" th:errors="*{editorial}"></small>
                 </div>
+
                 <div class="field">
                     <label for="genero">Género</label>
-                    <input id="genero" type="text" name="genero" th:value="${datos.genero}" required placeholder="Ej. Fantasía">
+                    <input id="genero" type="text" th:field="*{genero}" maxlength="80" required
+                           pattern="\p{L}[\p{L}\p{M} \-]*" title="Solo letras, espacios y guiones"
+                           placeholder="Ej. Fantasía" th:classappend="${#fields.hasErrors('genero')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></small>
                 </div>
-                <div class="field field-wide">
+
+                <div class="field">
                     <label for="numero_paginas">Número de páginas</label>
-                    <input id="numero_paginas" type="number" name="numero_paginas" th:value="${datos.numero_paginas}" min="1" max="20000" required
-                           placeholder="Ej. 96">
+                    <input id="numero_paginas" type="text" inputmode="numeric" th:field="*{numero_paginas}"
+                           maxlength="5" required pattern="(?:[1-9]|[1-9][0-9]{1,3}|1[0-9]{4}|20000)"
+                           title="Ingresa un número entero entre 1 y 20000" placeholder="Ej. 96"
+                           th:classappend="${#fields.hasErrors('numero_paginas')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('numero_paginas')}" th:errors="*{numero_paginas}"></small>
+                </div>
+
+                <div class="field">
+                    <label for="isbn">ISBN</label>
+                    <input id="isbn" type="text" th:field="*{isbn}" maxlength="13" required
+                           pattern="(?:[0-9]{13}|[0-9]{9}[0-9Xx])"
+                           title="Escribe 13 dígitos o 10 caracteres (último dígito o X), sin guiones"
+                           placeholder="Ej. 9788498387081" th:classappend="${#fields.hasErrors('isbn')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></small>
+                </div>
+
+                <div class="field">
+                    <label for="anioPublicacion">Año de publicación</label>
+                    <input id="anioPublicacion" type="text" inputmode="numeric" th:field="*{anioPublicacion}"
+                           maxlength="4" required pattern="(?:1[5-9][0-9]{2}|20[0-9]{2}|2100)"
+                           title="Ingresa un año de 1500 a 2100" placeholder="Ej. 1943"
+                           th:classappend="${#fields.hasErrors('anioPublicacion')} ? 'input-invalid' : ''">
+                    <small class="field-error" th:if="${#fields.hasErrors('anioPublicacion')}" th:errors="*{anioPublicacion}"></small>
                 </div>
             </div>
             <div class="form-actions">
                 <a class="button button-secondary" th:href="@{/libros}">Cancelar</a>
-                <button class="button button-primary" type="submit" th:text="${editando} ? 'Guardar cambios' : 'Registrar libro'">Registrar libro</button>
+                <button class="button button-primary" type="submit"
+                        th:text="${editando} ? 'Guardar cambios' : 'Registrar libro'">Registrar libro</button>
             </div>
         </form>
     </div>

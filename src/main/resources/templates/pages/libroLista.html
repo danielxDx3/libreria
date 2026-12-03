@@ -28,13 +28,16 @@
         </form>
         <div class="table-scroll" th:if="${not #lists.isEmpty(libros)}">
             <table>
-                <thead><tr><th>Título</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>Acciones</th></tr></thead>
+                <thead><tr><th>Título</th><th>Autor</th><th>Editorial</th><th>Género</th><th>Páginas</th><th>ISBN</th><th>Año</th><th>Acciones</th></tr></thead>
                 <tbody>
                     <tr th:each="libro : ${libros}">
                         <td><strong th:text="${libro.title}">Título</strong></td>
+                        <td th:text="${libro.autor}">Autor</td>
                         <td th:text="${libro.editorial}">Editorial</td>
                         <td><span class="genre-pill" th:text="${libro.genero}">Género</span></td>
                         <td th:text="${libro.numero_paginas}">100</td>
+                        <td th:text="${libro.isbn}">ISBN</td>
+                        <td th:text="${libro.anioPublicacion}">Año</td>
                         <td class="actions-cell">
                             <a class="button button-secondary" th:href="@{/libros/actualizarLibro/{id}(id=${libro.id})}">Actualizar</a>
                             <form th:action="@{/libros/eliminarLibro/{id}(id=${libro.id})}"
